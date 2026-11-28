@@ -1,0 +1,12 @@
+{
+  "name": "Taswir — your camera roll, sorted",
+  "short_name": "Taswir",
+  "description": "Swipe-to-sort photo cleanup: screenshots, dupes, blur and junk out; trips, people, memes and memories in.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#12101C",
+  "theme_color": "#12101C",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

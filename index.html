@@ -1,0 +1,3281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taswir — Sorting my Camera Roll folder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   TASWIR — Y2K & FRUTIGER AERO LIQUID GLASS / CHROME THEME
+   Peak 2000s cyber-optimism, Mac OS X Aqua gloss & liquid metal chrome
+   ========================================================================== */
+:root {
+  --y2k-bg: #E8EFF8;
+  --glass-surface: rgba(255, 255, 255, 0.78);
+  --glass-card: rgba(255, 255, 255, 0.74);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-bevel: inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 2px 0 rgba(180, 200, 230, 0.45);
+  
+  --chrome-rim: 1px solid rgba(190, 210, 235, 0.8);
+  --chrome-gradient: linear-gradient(180deg, #FFFFFF 0%, #E9EFF8 35%, #D4E1F2 50%, #EDF3FB 52%, #FFFFFF 100%);
+  --chrome-metal: linear-gradient(135deg, #FFFFFF 0%, #D8E3F0 25%, #FFFFFF 48%, #A8C2DE 75%, #FFFFFF 100%);
+  --chrome-text: linear-gradient(180deg, #FFFFFF 0%, #9EB5D0 48%, #4A6382 52%, #E2EDF8 100%);
+  
+  --text-main: #141B2D;
+  --text-muted: #586780;
+  --text-light: #8899B5;
+
+  --accent-pink: #FF3E88;
+  --accent-purple: #6E3BFF;
+  --accent-cyan: #00D5D2;
+  --accent-amber: #FFAA00;
+  --accent-green: #00C875;
+  --accent-blue: #2E7CF6;
+
+  --aqua-highlight: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.45) 49%, rgba(240,245,255,0.15) 50%, rgba(255,255,255,0.65) 100%);
+  --shadow-window: 0 35px 85px -15px rgba(25, 45, 80, 0.24), 0 0 55px rgba(110, 59, 255, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.95) inset;
+  --shadow-pod: 0 6px 18px rgba(35, 55, 90, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+
+  --radius-window: 24px;
+  --radius-pod: 16px;
+  --radius-pill: 9999px;
+  --radius-btn: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--y2k-bg);
+  background-image: 
+    linear-gradient(rgba(235, 243, 252, 0.72), rgba(235, 243, 252, 0.72)),
+    url('y2k_bg.jpg'),
+    radial-gradient(at 8% 10%, rgba(255, 110, 185, 0.38) 0px, transparent 48%),
+    radial-gradient(at 90% 12%, rgba(95, 185, 255, 0.48) 0px, transparent 52%),
+    radial-gradient(at 50% 90%, rgba(70, 245, 215, 0.36) 0px, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.55) 0%, transparent 80%),
+    linear-gradient(rgba(215, 226, 242, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(215, 226, 242, 0.35) 1px, transparent 1px);
+  background-size: cover, cover, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  background-position: center;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Floating Y2K Background Orbs */
+.bg-bubble {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.25) 55%, rgba(180, 215, 255, 0.45) 100%);
+  box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.95), 0 10px 28px rgba(70, 110, 180, 0.16);
+  backdrop-filter: blur(5px);
+  animation: floatOrb 18s ease-in-out infinite alternate;
+}
+.b1 { width: 150px; height: 150px; top: 5%; left: 3%; animation-duration: 22s; }
+.b2 { width: 95px; height: 95px; bottom: 7%; left: 7%; animation-duration: 16s; }
+.b3 { width: 180px; height: 180px; top: 10%; right: 3%; animation-duration: 26s; }
+.b4 { width: 85px; height: 85px; bottom: 10%; right: 8%; animation-duration: 20s; }
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(25px, -35px) scale(1.08); }
+  100% { transform: translate(-20px, 30px) scale(0.95); }
+}
+
+/* App Window Shell */
+.app-window {
+  width: 1400px;
+  max-width: 98vw;
+  height: 920px;
+  max-height: 97vh;
+  background: var(--glass-surface);
+  backdrop-filter: blur(38px) saturate(215%);
+  -webkit-backdrop-filter: blur(38px) saturate(215%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-window);
+  box-shadow: var(--shadow-window);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.app-window::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.9) 30%, #FFFFFF 50%, rgba(255, 255, 255, 0.9) 70%, transparent 100%);
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* Titlebar */
+.window-titlebar {
+  height: 56px;
+  background: var(--chrome-gradient);
+  border-bottom: var(--chrome-rim);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: relative;
+  z-index: 25;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Mac OS Aqua Window Dots */
+.traffic-lights {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.light-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2), inset 0 -1px 2px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.light-dot:hover {
+  transform: scale(1.15);
+}
+.light-dot::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 7px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.85);
+}
+.light-red { background: linear-gradient(180deg, #FF6961 0%, #D32F2F 100%); border: 1px solid #B71C1C; }
+.light-yellow { background: linear-gradient(180deg, #FFD166 0%, #F59E0B 100%); border: 1px solid #D97706; }
+.light-green { background: linear-gradient(180deg, #4EED82 0%, #10B981 100%); border: 1px solid #059669; }
+
+/* Taswir Brand & Title */
+.taswir-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.taswir-logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #1E293B;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.taswir-logo-dot {
+  color: var(--accent-pink);
+}
+.taswir-tagline {
+  font-size: 11px;
+  color: var(--text-light);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.window-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: -0.015em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.folder-name {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: 28px;
+  color: var(--accent-purple);
+  padding: 0 4px;
+  text-shadow: 0 0 25px rgba(110, 59, 255, 0.28);
+  font-weight: normal;
+}
+
+/* Chrome Holographic Badge */
+.window-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--chrome-metal);
+  border: 1px solid #C0D3E8;
+  border-radius: var(--radius-pill);
+  padding: 5px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #334862;
+  box-shadow: 0 2px 6px rgba(40, 70, 110, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+.window-badge .star {
+  color: var(--accent-pink);
+  font-size: 13px;
+  animation: starSpin 3s linear infinite;
+}
+@keyframes starSpin {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.3) rotate(180deg); color: var(--accent-cyan); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+/* Stats Bar */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 13px 24px;
+  background: rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(220, 230, 245, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 15;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(225, 234, 246, 0.95);
+  border-radius: var(--radius-pod);
+  padding: 9px 18px;
+  box-shadow: var(--shadow-pod), var(--glass-bevel);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.stat-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 100%);
+  pointer-events: none;
+}
+.stat-item:hover {
+  transform: translateY(-2px);
+  border-color: #B9CEE8;
+  box-shadow: 0 8px 22px rgba(45, 75, 125, 0.1);
+}
+
+.stat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.8), 0 2px 5px rgba(0,0,0,0.06);
+}
+.stat-item:nth-child(1) .stat-icon { background: linear-gradient(135deg, #EEF2FF 0%, #DCE6FF 100%); color: #4F46E5; }
+.stat-item:nth-child(2) .stat-icon { background: linear-gradient(135deg, #FFF0F6 0%, #FFD6E7 100%); color: #E11D48; }
+.stat-item:nth-child(3) .stat-icon { background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%); color: #16A34A; }
+.stat-item:nth-child(4) .stat-icon { background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%); color: #D97706; }
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.15;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(220, 230, 245, 0.85);
+  gap: 12px;
+  z-index: 18;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Aqua Gel Gloss Buttons */
+.btn {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: var(--radius-btn);
+  border: 1px solid #BAC9DC;
+  background: var(--chrome-gradient);
+  color: var(--text-main);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 5px rgba(25, 45, 75, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48%;
+  background: var(--aqua-highlight);
+  pointer-events: none;
+}
+.btn:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0F5FD 50%, #D8E5F7 100%);
+  border-color: #9AB3CE;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px rgba(25, 45, 75, 0.14);
+}
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #875CF7 0%, #6332E8 50%, #5122D0 51%, #7949F0 100%);
+  color: #FFFFFF;
+  border-color: #4316BD;
+  box-shadow: 0 4px 14px rgba(99, 50, 232, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+.btn-primary:hover {
+  background: linear-gradient(180deg, #956DF9 0%, #703EF0 50%, #5E2CE0 51%, #885DF3 100%);
+  box-shadow: 0 6px 20px rgba(99, 50, 232, 0.48);
+}
+
+.btn-accent {
+  background: linear-gradient(180deg, #FF66A1 0%, #E8367A 50%, #D62366 51%, #F5498B 100%);
+  color: #FFFFFF;
+  border-color: #C01B58;
+  box-shadow: 0 4px 14px rgba(232, 54, 122, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+.btn-accent:hover {
+  background: linear-gradient(180deg, #FF7BB0 0%, #F54387 50%, #E32E74 51%, #FF5A98 100%);
+  box-shadow: 0 6px 20px rgba(232, 54, 122, 0.48);
+}
+
+.btn-undo {
+  display: none;
+  background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 50%, #FDE68A 100%);
+  color: #92400E;
+  border-color: #F59E0B;
+}
+.btn-undo.visible {
+  display: inline-flex;
+}
+
+.shortcut-hint {
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  opacity: 0.8;
+  background: rgba(0, 0, 0, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.btn-primary .shortcut-hint {
+  background: rgba(255, 255, 255, 0.25);
+  color: #FFF;
+}
+
+.folder-indicator {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.folder-pill {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #C4D5EA;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent-purple);
+  font-weight: 700;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
+}
+
+/* Workspace 3-Column Layout */
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 295px 1fr 295px;
+  gap: 16px;
+  padding: 16px 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Swarm Canvas Layer (Bubble & particle trails) */
+#swarmCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* Category Columns */
+.category-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 4px;
+  z-index: 20;
+}
+.category-col::-webkit-scrollbar {
+  width: 5px;
+}
+.category-col::-webkit-scrollbar-thumb {
+  background: #BDD0E7;
+  border-radius: 4px;
+}
+
+.col-header {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+}
+
+/* Category Pod Cards (Clickable to open Gallery) */
+.cat-card {
+  background: var(--glass-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-pod);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-pod), var(--glass-bevel);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  overflow: hidden;
+}
+.cat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+.cat-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.9);
+  border-color: #B5CEEC;
+  box-shadow: 0 10px 24px rgba(45, 75, 125, 0.12);
+}
+.cat-card.landing-pulse {
+  animation: cardAquaFlash 0.5s ease-out;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 24px rgba(0, 213, 210, 0.45);
+}
+@keyframes cardAquaFlash {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.cat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cat-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cat-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.cat-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.cat-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Quick Individual Category Download Button on Card */
+.cat-dl-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #C4D5EA;
+  background: var(--chrome-metal);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  transition: all 0.16s ease;
+}
+.cat-dl-btn:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #DCE6FF 100%);
+  border-color: var(--accent-purple);
+  color: var(--accent-purple);
+  transform: scale(1.18);
+}
+
+.cat-view-hint {
+  font-size: 10px;
+  color: var(--accent-purple);
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.cat-card:hover .cat-view-hint {
+  opacity: 1;
+}
+
+.cat-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--chrome-metal);
+  border: 1px solid #CBDCEE;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  transition: all 0.2s ease;
+}
+.cat-badge.updated {
+  background: linear-gradient(135deg, #DCFCE7 0%, #BBF7D0 100%);
+  color: #15803D;
+  border-color: #86EFAC;
+  transform: scale(1.2);
+}
+
+.cat-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.cat-preview-tray {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: -14px;
+  padding-top: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cat-mini-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  object-fit: cover;
+  background: #E8F0FE;
+  position: relative;
+  margin-right: -10px;
+  animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes popIn {
+  0% { transform: scale(0.2) rotate(-15deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Center Stage: The Organic Sunflower Cluster */
+.stage-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.pile-container {
+  width: 530px;
+  height: 530px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transform: rotateX(48deg) rotateZ(-10deg);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sunflower-disc {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transform-style: preserve-3d;
+  animation: discGentleSwirl 60s linear infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes discGentleSwirl {
+  0% { transform: rotateZ(0deg); }
+  100% { transform: rotateZ(360deg); }
+}
+
+.sunflower-disc.paused {
+  animation-play-state: paused;
+}
+
+/* Y2K Micro-Polaroids */
+.polaroid {
+  width: 76px;
+  height: 94px;
+  background: #FFFFFF;
+  border-radius: 4px;
+  padding: 4px 4px 16px 4px;
+  box-shadow: 0 6px 18px rgba(25, 45, 80, 0.2), 0 1px 3px rgba(0, 0, 0, 0.12);
+  position: absolute;
+  transform-origin: center center;
+  cursor: pointer;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  border: 1px solid rgba(220, 230, 245, 0.8);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.polaroid:hover {
+  transform: translateZ(20px) scale(1.1) !important;
+  box-shadow: 0 12px 28px rgba(25, 45, 80, 0.35);
+  z-index: 9999 !important;
+}
+.polaroid::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  height: 68px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 40%, rgba(255,182,193,0.15) 70%, rgba(0,213,210,0.15) 100%);
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+.polaroid-img-wrap {
+  width: 100%;
+  height: 68px;
+  background: #E2E8F0;
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.polaroid-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-date-stamp {
+  position: absolute;
+  bottom: 2px;
+  left: 5px;
+  font-family: 'VT323', monospace;
+  font-size: 11px;
+  color: #FF5E00;
+  text-shadow: 0 0 4px rgba(255, 94, 0, 0.4);
+  letter-spacing: 0.05em;
+  font-weight: normal;
+}
+
+.polaroid-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 5px;
+  font-size: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  color: #7A8CA7;
+  font-weight: 800;
+}
+
+/* Detached Flying Swarm Polaroid */
+.flight-polaroid {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  background: #FFFFFF;
+  border-radius: 4px;
+  padding: 4px 4px 16px 4px;
+  box-shadow: 0 16px 36px rgba(15, 30, 60, 0.3), 0 4px 10px rgba(0, 0, 0, 0.15);
+  transform-origin: center center;
+  will-change: transform, opacity;
+  border: 1px solid rgba(220, 230, 245, 0.9);
+}
+
+.pile-shadow {
+  position: absolute;
+  width: 480px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(30, 50, 90, 0.2) 0%, rgba(30, 50, 90, 0) 70%);
+  transform: translateY(125px) rotateX(75deg);
+  pointer-events: none;
+}
+
+.stage-overlay {
+  position: absolute;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.space-hint {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid #CBDCEE;
+  padding: 7px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  box-shadow: 0 4px 16px rgba(35, 60, 100, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.space-key {
+  background: var(--chrome-metal);
+  border: 1px solid #BAC9DC;
+  padding: 2px 9px;
+  border-radius: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent-purple);
+  box-shadow: 0 1px 0 #9EB5D0;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   INTERACTIVE CATEGORY GALLERY & LIGHTBOX VIEWER
+   ========================================================================== */
+.gallery-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 25, 45, 0.55);
+  backdrop-filter: blur(16px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99990;
+}
+.gallery-modal-backdrop.active {
+  display: flex;
+}
+
+.gallery-window {
+  width: 960px;
+  max-width: 92vw;
+  height: 680px;
+  max-height: 88vh;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(30px);
+  border: 1px solid #CBDCEE;
+  border-radius: 20px;
+  box-shadow: 0 35px 80px -15px rgba(15, 30, 60, 0.35), var(--glass-bevel);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalScale 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-header {
+  height: 58px;
+  background: var(--chrome-gradient);
+  border-bottom: var(--chrome-rim);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+}
+
+.gallery-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gallery-cat-icon {
+  font-size: 22px;
+}
+.gallery-cat-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.gallery-cat-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--chrome-metal);
+  border: 1px solid #C4D5EA;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  color: var(--accent-purple);
+}
+
+.gallery-actions-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gallery-body {
+  flex: 1;
+  padding: 22px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 16px;
+  align-content: flex-start;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.9) 0%, rgba(240, 246, 254, 0.6) 100%);
+}
+
+.gallery-item-card {
+  background: #FFFFFF;
+  border: 1px solid #D8E5F4;
+  border-radius: 8px;
+  padding: 6px 6px 14px 6px;
+  box-shadow: 0 4px 12px rgba(25, 45, 80, 0.08);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+.gallery-item-card:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 10px 24px rgba(25, 45, 80, 0.16);
+  border-color: var(--accent-purple);
+}
+
+.gallery-thumb-wrap {
+  width: 100%;
+  height: 105px;
+  background: #F1F5F9;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.gallery-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-item-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 2px;
+}
+
+.gallery-item-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+/* Lightbox Modal (Full view of photo/video) */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 16, 30, 0.85);
+  backdrop-filter: blur(20px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+}
+.lightbox-backdrop.active {
+  display: flex;
+}
+
+.lightbox-content {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 20px;
+  width: 840px;
+  max-width: 94vw;
+  max-height: 92vh;
+  padding: 24px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+.lightbox-preview-area {
+  width: 100%;
+  height: 480px;
+  background: #0B0F19;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.lightbox-preview-area img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.lightbox-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+.lightbox-info h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.lightbox-info p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.lightbox-nav-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   EXPORT / DOWNLOAD SECTION MODAL
+   ========================================================================== */
+.export-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 25, 45, 0.6);
+  backdrop-filter: blur(16px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99996;
+}
+.export-modal-backdrop.active {
+  display: flex;
+}
+
+.export-modal-box {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(30px);
+  border: 1px solid #CBDCEE;
+  border-radius: 22px;
+  width: 580px;
+  max-width: 94vw;
+  padding: 28px;
+  box-shadow: 0 35px 80px -12px rgba(15, 30, 60, 0.35), var(--glass-bevel);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: modalScale 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.export-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.export-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.export-form-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.y2k-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #CBDCEE;
+  background: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-main);
+  font-weight: 600;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.04);
+  outline: none;
+  transition: all 0.2s;
+}
+.y2k-input:focus {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 0 3px rgba(110, 59, 255, 0.18);
+}
+
+.export-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  background: rgba(245, 249, 255, 0.85);
+  border: 1px solid #D8E5F4;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.export-cat-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s;
+}
+.export-cat-chip:hover {
+  border-color: #B9CEE8;
+  background: #F8FAFD;
+}
+.export-cat-chip input[type="checkbox"] {
+  accent-color: var(--accent-purple);
+  cursor: pointer;
+}
+.export-chip-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--accent-purple);
+  margin-left: auto;
+}
+
+.export-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid #E8F0FA;
+}
+
+/* Confirmation Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 28, 48, 0.45);
+  backdrop-filter: blur(14px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99995;
+}
+.modal-backdrop.active {
+  display: flex;
+}
+
+.modal-box {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(28px);
+  border: 1px solid #CBDCEE;
+  border-radius: 20px;
+  width: 480px;
+  max-width: 92vw;
+  padding: 28px;
+  box-shadow: 0 30px 60px -12px rgba(15, 30, 60, 0.3), var(--glass-bevel);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: modalScale 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes modalScale {
+  0% { transform: scale(0.92); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.modal-icon-bubble {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #EEF2FF 0%, #DCE6FF 100%);
+  color: #4F46E5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: inset 0 1px 1px #FFF, 0 3px 8px rgba(79, 70, 229, 0.2);
+}
+.modal-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.modal-body {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.breakdown-list {
+  background: rgba(245, 249, 255, 0.85);
+  border: 1px solid #D8E5F4;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-main);
+  font-weight: 500;
+}
+.breakdown-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: var(--accent-purple);
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%) translateY(90px);
+  background: rgba(20, 30, 50, 0.92);
+  backdrop-filter: blur(12px);
+  color: #FFFFFF;
+  padding: 11px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 14px 30px -5px rgba(0, 0, 0, 0.35);
+  z-index: 100000;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Neon progress line */
+.sort-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple), var(--accent-cyan));
+  width: 0%;
+  transition: width 0.08s linear;
+  z-index: 35;
+  box-shadow: 0 0 10px rgba(0, 213, 210, 0.6);
+}
+
+#folderPickerInput {
+  display: none;
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Y2K Glass Orbs -->
+<div class="bg-bubble b1"></div>
+<div class="bg-bubble b2"></div>
+<div class="bg-bubble b3"></div>
+<div class="bg-bubble b4"></div>
+
+<div class="app-window" id="appWindow">
+  <!-- Progress bar -->
+  <div class="sort-progress-bar" id="sortProgressBar"></div>
+
+  <!-- Titlebar -->
+  <header class="window-titlebar">
+    <div class="titlebar-left">
+      <div class="traffic-lights">
+        <span class="light-dot light-red" title="Close"></span>
+        <span class="light-dot light-yellow" title="Minimize"></span>
+        <span class="light-dot light-green" title="Expand"></span>
+      </div>
+      
+      <div class="taswir-brand">
+        <span class="taswir-logo">taswir<span class="taswir-logo-dot">.</span></span>
+        <span class="taswir-tagline">تصویر · photo sorter</span>
+      </div>
+    </div>
+    
+    <h1 class="window-title">
+      Sorting my <em class="folder-name" id="folderTitleName">Camera Roll</em> folder
+    </h1>
+
+    <div class="window-badge">
+      <span class="star">✦</span>
+      <span>Y2K LIQUID ENGINE</span>
+      <span class="star">✧</span>
+    </div>
+  </header>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-icon">📁</div>
+      <div class="stat-info">
+        <span class="stat-label">Total Files</span>
+        <span class="stat-value" id="statTotal">36</span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">📷</div>
+      <div class="stat-info">
+        <span class="stat-label">Photos</span>
+        <span class="stat-value" id="statPhotos">24</span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">🎬</div>
+      <div class="stat-info">
+        <span class="stat-label">Videos</span>
+        <span class="stat-value" id="statVideos">7</span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">👥</div>
+      <div class="stat-info">
+        <span class="stat-label">Duplicates</span>
+        <span class="stat-value" id="statDupes">3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <button class="btn" id="btnChooseFolder" title="Select a local folder on your computer">
+        <span>📂</span> Choose folder
+      </button>
+      <input type="file" id="folderPickerInput" webkitdirectory directory multiple>
+      
+      <button class="btn" id="btnDemo" title="Load synthetic demo photos">
+        <span>✨</span> Demo
+      </button>
+
+      <button class="btn" id="btnReplay" title="Replay sorting animation (R)">
+        <span>↺</span> Replay <span class="shortcut-hint">R</span>
+      </button>
+
+      <button class="btn btn-accent" id="btnOpenExport" title="Download sorted folders or ZIP archive">
+        <span>⬇</span> Download Folders
+      </button>
+
+      <button class="btn btn-undo" id="btnUndo" title="Restore organized files back to original folder">
+        <span>↩</span> Undo Sort
+      </button>
+    </div>
+
+    <div class="toolbar-group">
+      <div class="folder-indicator">
+        <span>Folder:</span>
+        <span class="folder-pill" id="currentFolderPill">demo_camera_roll/</span>
+      </div>
+
+      <button class="btn btn-primary" id="btnSort" title="Sort all files into category cards (Space)">
+        <span>⚡</span> Sort <span class="shortcut-hint">Space</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main 3-Column Workspace -->
+  <main class="workspace" id="workspace">
+    <!-- Particle Canvas for Fish Swarm Bubbles & Trails -->
+    <canvas id="swarmCanvas"></canvas>
+
+    <!-- Left Column: Photos Categories -->
+    <section class="category-col" id="colPhotos" aria-label="Photo Categories">
+      <div class="col-header">
+        <span>Photos</span>
+        <span>Click card to view</span>
+      </div>
+
+      <div class="cat-card" data-cat="cat-screenshots" id="card-cat-screenshots" title="Click to view all Screenshots">
+        <div class="cat-top">
+          <div class="cat-title-wrap">
+            <span class="cat-icon">📱</span>
+            <span class="cat-name">Screenshots</span>
+          </div>
+          <div class="cat-badge-wrap">
+            <button class="cat-dl-btn" data-cat="cat-screenshots" title="Download Screenshots">⬇</button>
+            <span class="cat-view-hint">View ↗</span>
+            <span class="cat-badge" id="badge-cat-screenshots">0</span>
+          </div>
+        </div>
+        <div class="cat-desc">UI screen ratios, solid text blocks</div>
+        <div class="cat-preview-tray" id="tray-cat-screenshots"></div>
+      </div>
+
+      <div class="cat-card" data-cat="cat-night" id="card-cat-night" title="Click to view all Night & moody shots">
+        <div class="cat-top">
+          <div class="cat-title-wrap">
+            <span class="cat-icon">🌙</span>
+            <span class="cat-name">Night & moody</span>
+          </div>
+          <div class="cat-badge-wrap">
+            <button class="cat-dl-btn" data-cat="cat-night" title="Download Night & moody">⬇</button>
+            <span class="cat-view-hint">View ↗</span>
+            <span class="cat-badge" id="badge-cat-night">0</span>
+          </div>
+        </div>
+        <div class="cat-desc">Low exposure, shadows, deep tones</div>
+        <div class="cat-preview-tray" id="tray-cat-night"></div>
+      </div>
+
+      <div class="cat-card" data-cat="cat-golden" id="card-cat-golden" title="Click to view all Golden hour shots">
+        <div class="cat-top">
+          <div class="cat-title-wrap">
+            <span class="cat-icon">🌅</span>
+            <span class="cat-name">Golden hour</span>
+          </div>
+          <div class="cat-badge-wrap">
+            <button class="cat-dl-btn" data-cat="cat-golden" title="Download Golden hour">⬇</button>
+            <span class="cat-view-hint">View ↗</span>
+            <span class="cat-badge" id="badge-cat-golden">0</span>
+          </div>
+        </div>
+        <div class="cat-desc">Warm amber, sunsets, vibrant yellow</div>
+        <div class="cat-preview-tray" id="tray-cat-golden"></div>
+      </div>
+
+      <div class="cat-card" data-cat="cat-sky" id="card-cat-sky" title="Click to view all Sky & sea shots">
+        <div class="cat-top">
+          <div class="cat-title-wrap">
+            <span class="cat-icon">🌊</span>
+            <span class="cat-name">Sky & sea</span>
+          </div>
+          <div class="cat-badge-wrap">
+            <button class="cat-dl-btn" data-cat="cat-sky" title="Download Sky & sea">⬇</button>
+            <span class="cat-view-hint">View ↗</span>
+            <span class="cat-badge" id="badge-cat-sky">0</span>
+          </div>
+        </div>
+        <div class="cat-desc">Azure skies, ocean blues, turquoise</div>
+        <div class="cat-preview-tray" id="tray-cat-sky"></div>
+      </div>
+
+      <div class="cat-card" data-cat="cat-portrait" id="card-cat-portrait" title="Click to view all Portrait shots">
+        <div class="cat-top">
+          <div class="cat-title-wrap">
+            <span class="cat-icon">👤</span>
+            <span class="cat-name">Portrait shots</span>
+          </div>
+          <div class="cat-badge-wrap">
+            <button class="cat-dl-btn" data-cat="cat-portrait" title="Download Portrait shots">⬇</button>
+            <span class="cat-view-hint">View ↗</span>
+            <span class="cat-badge" id="badge-cat-portrait">0</span>
+          </div>
+        </div>
+        <div class="cat-desc">Vertical aspect, center subject, warm skin</div>
+        <div class="cat-preview-tray" id="tray-cat-portrait"></div>
+      </div>
+
+      <div class="cat-card" data-cat="cat-everyday" id="card-cat-everyday" title="Click to view all Everyday shots">
+        <div class="cat-top">
+          <div class="cat-title-wrap">
+            <span class="cat-icon">📷</span>
+            <span class="cat-name">Everyday shots</span>
+          </div>
+          <div class="cat-badge-wrap">
+            <button class="cat-dl-btn" data-cat="cat-everyday" title="Download Everyday shots">⬇</button>
+            <span class="cat-view-hint">View ↗</span>
+            <span class="cat-badge" id="badge-cat-everyday">0</span>
+          </div>
+        </div>
+        <div class="cat-desc">Balanced snapshots, nature, memories</div>
+        <div class="cat-preview-tray" id="tray-cat-everyday"></div>
+      </div>
+    </section>
+
+    <!-- Center Stage: The Sunflower Pile Cluster -->
+    <section class="stage-center" id="stageCenter" aria-label="Sunflower Pile Stage">
+      <div class="pile-shadow"></div>
+      <div class="pile-container" id="pileContainer">
+        <div class="sunflower-disc" id="sunflowerDisc">
+          <!-- Dynamic polaroids placed here in organic spiral -->
+        </div>
+      </div>
+
+      <div class="stage-overlay">
+        <div class="space-hint">
+          <span>Press</span>
+          <span class="space-key">Space</span>
+          <span>to sort like fish in swarm</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Videos + Cleanup -->
+    <section class="category-col" id="colVideos" aria-label="Videos and Cleanup">
+      <div class="col-header">
+        <span>Videos & Cleanup</span>
+        <span>Click card to view</span>
+      </div>
+
+      <div class="cat-card" data-cat="cat-quickclips" id="card-cat-quickclips" title="Click to view Quick clips">
+        <div class="cat-top">
+          <div class="cat-title-wrap">
+            <span class="cat-icon">⏱️</span>
+            <span class="cat-name">Quick clips &lt;10s</span>
+          </div>
+          <div class="cat-badge-wrap">
+            <button class="cat-dl-btn" data-cat="cat-quickclips" title="Download Quick clips">⬇</button>
+            <span class="cat-view-hint">View ↗</span>
+            <span class="cat-badge" id="badge-cat-quickclips">0</span>
+          </div>
+        </div>
+        <div class="cat-desc">Short micro-videos, bursts, loops</div>
+        <div class="cat-preview-tray" id="tray-cat-quickclips"></div>
+      </div>
+
+      <div class="cat-card" data-cat="cat-broll" id="card-cat-broll" title="Click to view B-roll footage">
+        <div class="cat-top">
+          <div class="cat-title-wrap">
+            <span class="cat-icon">🎬</span>
+            <span class="cat-name">B-roll 10-60s</span>
+          </div>
+          <div class="cat-badge-wrap">
+            <button class="cat-dl-btn" data-cat="cat-broll" title="Download B-roll">⬇</button>
+            <span class="cat-view-hint">View ↗</span>
+            <span class="cat-badge" id="badge-cat-broll">0</span>
+          </div>
+        </div>
+        <div class="cat-desc">Atmospheric footage, clips, memories</div>
+        <div class="cat-preview-tray" id="tray-cat-broll"></div>
+      </div>
+
+      <div class="cat-card" data-cat="cat-longtakes" id="card-cat-longtakes" title="Click to view Long takes">
+        <div class="cat-top">
+          <div class="cat-title-wrap">
+            <span class="cat-icon">📹</span>
+            <span class="cat-name">Long takes 60s+</span>
+          </div>
+          <div class="cat-badge-wrap">
+            <button class="cat-dl-btn" data-cat="cat-longtakes" title="Download Long takes">⬇</button>
+            <span class="cat-view-hint">View ↗</span>
+            <span class="cat-badge" id="badge-cat-longtakes">0</span>
+          </div>
+        </div>
+        <div class="cat-desc">Extended recordings, presentations</div>
+        <div class="cat-preview-tray" id="tray-cat-longtakes"></div>
+      </div>
+
+      <div class="cat-card" data-cat="cat-duplicates" id="card-cat-duplicates" title="Click to view Duplicates">
+        <div class="cat-top">
+          <div class="cat-title-wrap">
+            <span class="cat-icon">👥</span>
+            <span class="cat-name">Duplicates</span>
+          </div>
+          <div class="cat-badge-wrap">
+            <button class="cat-dl-btn" data-cat="cat-duplicates" title="Download Duplicates">⬇</button>
+            <span class="cat-view-hint">View ↗</span>
+            <span class="cat-badge" id="badge-cat-duplicates">0</span>
+          </div>
+        </div>
+        <div class="cat-desc">Exact duplicate content (SHA-256)</div>
+        <div class="cat-preview-tray" id="tray-cat-duplicates"></div>
+      </div>
+
+      <div class="cat-card" data-cat="cat-docs" id="card-cat-docs" title="Click to view Docs & other files">
+        <div class="cat-top">
+          <div class="cat-title-wrap">
+            <span class="cat-icon">📁</span>
+            <span class="cat-name">Docs & other</span>
+          </div>
+          <div class="cat-badge-wrap">
+            <button class="cat-dl-btn" data-cat="cat-docs" title="Download Docs & other">⬇</button>
+            <span class="cat-view-hint">View ↗</span>
+            <span class="cat-badge" id="badge-cat-docs">0</span>
+          </div>
+        </div>
+        <div class="cat-desc">PDFs, notes, archives, non-media</div>
+        <div class="cat-preview-tray" id="tray-cat-docs"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Category Gallery Modal (View all sorted images in a category) -->
+<div class="gallery-modal-backdrop" id="galleryModal">
+  <div class="gallery-window">
+    <div class="gallery-header">
+      <div class="gallery-title-wrap">
+        <span class="gallery-cat-icon" id="galleryModalIcon">🌅</span>
+        <h2 class="gallery-cat-title" id="galleryModalTitle">Golden hour</h2>
+        <span class="gallery-cat-count" id="galleryModalCount">4 items</span>
+      </div>
+      <div class="gallery-actions-wrap">
+        <button class="btn btn-primary" id="btnDownloadSingleCat">⬇ Download This Folder</button>
+        <button class="btn" id="btnGalleryClose">✕ Close</button>
+      </div>
+    </div>
+
+    <div class="gallery-body" id="galleryModalGrid">
+      <!-- dynamically populated with gallery item cards -->
+    </div>
+  </div>
+</div>
+
+<!-- Fullscreen Lightbox Modal (View single photo/video in high resolution) -->
+<div class="lightbox-backdrop" id="lightboxModal">
+  <div class="lightbox-content">
+    <div class="lightbox-preview-area" id="lightboxPreviewArea">
+      <img id="lightboxImg" src="" alt="">
+    </div>
+    <div class="lightbox-details">
+      <div class="lightbox-info">
+        <h3 id="lightboxFileName">Photo_Name.jpg</h3>
+        <p id="lightboxMeta">Category: Golden hour · Type: Image</p>
+      </div>
+      <div class="lightbox-nav-buttons">
+        <button class="btn btn-accent" id="btnLightboxDownload">⬇ Save File</button>
+        <button class="btn" id="btnLightboxPrev">◀ Prev</button>
+        <button class="btn" id="btnLightboxNext">Next ▶</button>
+        <button class="btn" id="btnLightboxClose">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Export / Download Section Modal -->
+<div class="export-modal-backdrop" id="exportModal">
+  <div class="export-modal-box">
+    <div class="export-modal-header">
+      <div class="modal-icon-bubble">📦</div>
+      <div>
+        <h2 class="modal-title">Download & Export Sorted Folders</h2>
+        <div style="font-size: 12px; color: #586780;">Save directly to a local folder or download as a .ZIP archive.</div>
+      </div>
+    </div>
+
+    <div class="export-form-group">
+      <label class="export-form-label" for="exportTripTitle">
+        <span>Collection / Trip Folder Name:</span>
+      </label>
+      <input type="text" class="y2k-input" id="exportTripTitle" value="Trip - Camera Roll Sorted">
+    </div>
+
+    <div class="export-form-group">
+      <div class="export-form-label">
+        <span>Select Folders / Categories to Export:</span>
+        <div style="display: flex; gap: 8px;">
+          <a href="#" id="btnSelectAllCats" style="color: var(--accent-purple); font-size: 11px; text-decoration: none; font-weight: 700;">Select All</a>
+          <span style="color: #CBD5E1;">|</span>
+          <a href="#" id="btnDeselectAllCats" style="color: var(--text-muted); font-size: 11px; text-decoration: none; font-weight: 600;">Clear</a>
+        </div>
+      </div>
+
+      <div class="export-cat-grid" id="exportCatCheckboxes">
+        <!-- populated dynamically with category checkboxes -->
+      </div>
+    </div>
+
+    <div style="background: rgba(240, 253, 244, 0.9); border: 1px solid #BBF7D0; border-radius: 10px; padding: 10px 14px; font-size: 11px; color: #166534; line-height: 1.4;">
+      <strong>Flexibility:</strong> Choose <strong>"Save to Local Folder"</strong> to pick a folder on your drive and create the directories directly, or <strong>"Download .ZIP"</strong> to save directly into your Downloads folder.
+    </div>
+
+    <div class="export-actions-bar">
+      <button class="btn" id="btnExportCancel">Cancel</button>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn" id="btnExportToDisk">📁 Save to Local Folder...</button>
+        <button class="btn btn-primary" id="btnExportZip">💾 Download .ZIP</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal for Real Disk Sorting -->
+<div class="modal-backdrop" id="organizeModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-icon-bubble">📂</div>
+      <div>
+        <h2 class="modal-title" id="organizeModalTitle">Organise 36 files?</h2>
+        <div style="font-size: 12px; color: #586780;">Safe organisation. Never deletes, never overwrites.</div>
+      </div>
+    </div>
+    
+    <div class="modal-body">
+      <p id="organizeModalDesc">The files in your folder will be grouped into sorted category subfolders:</p>
+      
+      <div class="breakdown-list" id="modalBreakdownList">
+        <!-- populated dynamically -->
+      </div>
+
+      <div style="background: rgba(240, 253, 244, 0.9); border: 1px solid #BBF7D0; border-radius: 10px; padding: 10px 14px; font-size: 11px; color: #166534; line-height: 1.4;">
+        <strong>Safety guarantee:</strong> Duplicate files are routed to their own <code>Duplicates/</code> folder. You can press <strong>Undo</strong> anytime to restore everything back.
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn" id="btnModalCancel">Cancel</button>
+      <button class="btn" id="btnModalCopy">Copy Files</button>
+      <button class="btn btn-primary" id="btnModalMove">Move Files</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast element -->
+<div class="toast" id="toast">Ready</div>
+
+<!-- ==========================================================================
+     APPLICATION LOGIC, INTERACTIVE VIEWER & FISH-SWARM FLUID ANIMATION
+     ========================================================================== -->
+<script>
+(() => {
+  'use strict';
+
+  // Category Configuration
+  const CATEGORIES = {
+    'cat-screenshots': { id: 'cat-screenshots', name: 'Screenshots', folder: 'Screenshots', icon: '📱', side: 'left' },
+    'cat-night': { id: 'cat-night', name: 'Night & moody', folder: 'Night & moody', icon: '🌙', side: 'left' },
+    'cat-golden': { id: 'cat-golden', name: 'Golden hour', folder: 'Golden hour', icon: '🌅', side: 'left' },
+    'cat-sky': { id: 'cat-sky', name: 'Sky & sea', folder: 'Sky & sea', icon: '🌊', side: 'left' },
+    'cat-portrait': { id: 'cat-portrait', name: 'Portrait shots', folder: 'Portrait shots', icon: '👤', side: 'left' },
+    'cat-everyday': { id: 'cat-everyday', name: 'Everyday shots', folder: 'Everyday shots', icon: '📷', side: 'left' },
+    'cat-quickclips': { id: 'cat-quickclips', name: 'Quick clips <10s', folder: 'Quick clips', icon: '⏱️', side: 'right' },
+    'cat-broll': { id: 'cat-broll', name: 'B-roll 10-60s', folder: 'B-roll', icon: '🎬', side: 'right' },
+    'cat-longtakes': { id: 'cat-longtakes', name: 'Long takes 60s+', folder: 'Long takes', icon: '📹', side: 'right' },
+    'cat-duplicates': { id: 'cat-duplicates', name: 'Duplicates', folder: 'Duplicates', icon: '👥', side: 'right' },
+    'cat-docs': { id: 'cat-docs', name: 'Docs & other', folder: 'Docs & other', icon: '📁', side: 'right' }
+  };
+
+  // State
+  let items = [];
+  let isSorting = false;
+  let hasSorted = false;
+  let currentDirHandle = null;
+  let currentFolderName = 'Camera Roll';
+  let isDemoMode = true;
+  let undoOperations = [];
+
+  // Active Gallery / Lightbox State
+  let activeGalleryCategory = null;
+  let activeLightboxIndex = 0;
+  let activeGalleryItems = [];
+
+  // Particle Swarm Bubbles
+  let particles = [];
+  const swarmCanvas = document.getElementById('swarmCanvas');
+  const sCtx = swarmCanvas.getContext('2d');
+
+  function resizeSwarmCanvas() {
+    const rect = swarmCanvas.parentElement.getBoundingClientRect();
+    swarmCanvas.width = rect.width;
+    swarmCanvas.height = rect.height;
+  }
+  window.addEventListener('resize', resizeSwarmCanvas);
+  setTimeout(resizeSwarmCanvas, 100);
+
+  // DOM Elements
+  const sunflowerDisc = document.getElementById('sunflowerDisc');
+  const pileContainer = document.getElementById('pileContainer');
+  const btnSort = document.getElementById('btnSort');
+  const btnReplay = document.getElementById('btnReplay');
+  const btnDemo = document.getElementById('btnDemo');
+  const btnChooseFolder = document.getElementById('btnChooseFolder');
+  const folderPickerInput = document.getElementById('folderPickerInput');
+  const btnUndo = document.getElementById('btnUndo');
+  const btnOpenExport = document.getElementById('btnOpenExport');
+  const folderTitleName = document.getElementById('folderTitleName');
+  const currentFolderPill = document.getElementById('currentFolderPill');
+  const sortProgressBar = document.getElementById('sortProgressBar');
+  const toast = document.getElementById('toast');
+  
+  // Gallery & Lightbox Elements
+  const galleryModal = document.getElementById('galleryModal');
+  const galleryModalIcon = document.getElementById('galleryModalIcon');
+  const galleryModalTitle = document.getElementById('galleryModalTitle');
+  const galleryModalCount = document.getElementById('galleryModalCount');
+  const galleryModalGrid = document.getElementById('galleryModalGrid');
+  const btnGalleryClose = document.getElementById('btnGalleryClose');
+  const btnDownloadSingleCat = document.getElementById('btnDownloadSingleCat');
+
+  const lightboxModal = document.getElementById('lightboxModal');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxFileName = document.getElementById('lightboxFileName');
+  const lightboxMeta = document.getElementById('lightboxMeta');
+  const btnLightboxPrev = document.getElementById('btnLightboxPrev');
+  const btnLightboxNext = document.getElementById('btnLightboxNext');
+  const btnLightboxDownload = document.getElementById('btnLightboxDownload');
+  const btnLightboxClose = document.getElementById('btnLightboxClose');
+
+  // Export Modal Elements
+  const exportModal = document.getElementById('exportModal');
+  const exportTripTitle = document.getElementById('exportTripTitle');
+  const exportCatCheckboxes = document.getElementById('exportCatCheckboxes');
+  const btnSelectAllCats = document.getElementById('btnSelectAllCats');
+  const btnDeselectAllCats = document.getElementById('btnDeselectAllCats');
+  const btnExportToDisk = document.getElementById('btnExportToDisk');
+  const btnExportZip = document.getElementById('btnExportZip');
+  const btnExportCancel = document.getElementById('btnExportCancel');
+
+  // Organize Modal Elements
+  const organizeModal = document.getElementById('organizeModal');
+  const organizeModalTitle = document.getElementById('organizeModalTitle');
+  const modalBreakdownList = document.getElementById('modalBreakdownList');
+  const btnModalMove = document.getElementById('btnModalMove');
+  const btnModalCopy = document.getElementById('btnModalCopy');
+  const btnModalCancel = document.getElementById('btnModalCancel');
+
+  // Stats Elements
+  const statTotal = document.getElementById('statTotal');
+  const statPhotos = document.getElementById('statPhotos');
+  const statVideos = document.getElementById('statVideos');
+  const statDupes = document.getElementById('statDupes');
+
+  // =========================================================================
+  // TOAST NOTIFICATIONS
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg, duration = 3000) {
+    clearTimeout(toastTimer);
+    toast.textContent = msg;
+    toast.classList.add('show');
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, duration);
+  }
+
+  // =========================================================================
+  // PROCEDURAL SVG GRAPHICS GENERATOR (HIGH-RES Y2K COLOR PALETTE)
+  // =========================================================================
+  function createDemoSvg(type, seed = 0) {
+    const w = 240, h = 240;
+    let svg = '';
+    
+    switch (type) {
+      case 'golden':
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FF3366"/>
+              <stop offset="45%" stop-color="#FF9900"/>
+              <stop offset="100%" stop-color="#7928CA"/>
+            </linearGradient>
+          </defs>
+          <rect width="${w}" height="${h}" fill="url(#g)"/>
+          <circle cx="${90 + (seed*17)%60}" cy="${120 - (seed*5)%40}" r="40" fill="#FFF275" opacity="0.95"/>
+          <path d="M0,175 Q${w/2},150 ${w},180 L${w},${h} L0,${h} Z" fill="#2E0854" opacity="0.85"/>
+          <path d="M20,240 L${w/2},175 L${w-20},240 Z" fill="#FFC837" opacity="0.35"/>
+        </svg>`;
+        break;
+
+      case 'sky':
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00F2FE"/>
+              <stop offset="45%" stop-color="#4FACFE"/>
+              <stop offset="100%" stop-color="#000851"/>
+            </linearGradient>
+          </defs>
+          <rect width="${w}" height="${h}" fill="url(#sky)"/>
+          <circle cx="${180 - (seed*15)%70}" cy="60" r="22" fill="#FFFFFF" opacity="0.85"/>
+          <path d="M0,140 C70,115 150,165 240,135 L240,240 L0,240 Z" fill="#003B94" opacity="0.8"/>
+          <path d="M0,175 C80,155 160,195 240,168 L240,240 L0,240 Z" fill="#001845" opacity="0.9"/>
+        </svg>`;
+        break;
+
+      case 'night':
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+          <rect width="${w}" height="${h}" fill="#0A0F1D"/>
+          <circle cx="45" cy="45" r="18" fill="#F4F6FB"/>
+          <circle cx="52" cy="42" r="16" fill="#0A0F1D"/>
+          <circle cx="120" cy="55" r="2" fill="#FFF" opacity="0.8"/>
+          <circle cx="180" cy="35" r="2.5" fill="#00D5D2" opacity="0.9"/>
+          <circle cx="210" cy="85" r="2" fill="#FF3E88" opacity="0.8"/>
+          <rect x="35" y="130" width="40" height="110" fill="#151C2C"/>
+          <rect x="85" y="105" width="55" height="135" fill="#1E2738"/>
+          <rect x="155" y="145" width="45" height="95" fill="#131B2B"/>
+          <rect x="95" y="120" width="8" height="10" fill="#FFD166" opacity="0.9"/>
+          <rect x="110" y="145" width="8" height="10" fill="#00D5D2" opacity="0.9"/>
+        </svg>`;
+        break;
+
+      case 'screenshot':
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+          <rect width="${w}" height="${h}" fill="#F4F7FC"/>
+          <rect x="0" y="0" width="${w}" height="32" fill="#DDE6F4"/>
+          <circle cx="20" cy="16" r="4" fill="#6E3BFF"/>
+          <circle cx="36" cy="16" r="4" fill="#00D5D2"/>
+          <circle cx="52" cy="16" r="4" fill="#FF3E88"/>
+          <rect x="20" y="50" width="140" height="28" rx="14" fill="#6E3BFF" opacity="0.9"/>
+          <rect x="80" y="90" width="140" height="28" rx="14" fill="#DDE6F4"/>
+          <rect x="20" y="130" width="165" height="28" rx="14" fill="#6E3BFF" opacity="0.9"/>
+          <rect x="20" y="180" width="200" height="20" rx="5" fill="#BAC9DC"/>
+        </svg>`;
+        break;
+
+      case 'portrait':
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+          <defs>
+            <linearGradient id="p" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFD6A5"/>
+              <stop offset="100%" stop-color="#FF4D8D"/>
+            </linearGradient>
+          </defs>
+          <rect width="${w}" height="${h}" fill="url(#p)"/>
+          <ellipse cx="${w/2}" cy="105" rx="42" ry="52" fill="#3D1226" opacity="0.9"/>
+          <circle cx="${w/2}" cy="100" r="35" fill="#FBBF24"/>
+          <path d="M${w/2 - 55},240 C${w/2 - 50},165 ${w/2 + 50},165 ${w/2 + 55},240 Z" fill="#181829"/>
+        </svg>`;
+        break;
+
+      case 'video':
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+          <defs>
+            <linearGradient id="v" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#141B2D"/>
+              <stop offset="100%" stop-color="#2D1B4E"/>
+            </linearGradient>
+          </defs>
+          <rect width="${w}" height="${h}" fill="url(#v)"/>
+          <circle cx="${w/2}" cy="${h/2 - 8}" r="32" fill="#FFFFFF" opacity="0.9"/>
+          <polygon points="${w/2 - 8},${h/2 - 20} ${w/2 + 14},${h/2 - 8} ${w/2 - 8},${h/2 + 6}" fill="#6E3BFF"/>
+          <rect x="18" y="195" width="${w-36}" height="8" rx="4" fill="rgba(255,255,255,0.2)"/>
+          <rect x="18" y="195" width="${50 + (seed*45)%(w-70)}" height="8" rx="4" fill="#00D5D2"/>
+        </svg>`;
+        break;
+
+      case 'doc':
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+          <rect width="${w}" height="${h}" fill="#F0F4FA"/>
+          <path d="M65,36 L145,36 L175,66 L175,200 L65,200 Z" fill="#FFFFFF" stroke="#BAC9DC" stroke-width="2.5"/>
+          <polygon points="145,36 145,66 175,66" fill="#DDE6F4"/>
+          <rect x="85" y="85" width="70" height="5" fill="#6E3BFF"/>
+          <rect x="85" y="105" width="70" height="5" fill="#8E9EBA"/>
+          <rect x="85" y="125" width="55" height="5" fill="#8E9EBA"/>
+          <rect x="85" y="145" width="45" height="5" fill="#8E9EBA"/>
+        </svg>`;
+        break;
+
+      default: // everyday
+        svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+          <defs>
+            <linearGradient id="e" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E2E8F0"/>
+              <stop offset="100%" stop-color="#BAC9DC"/>
+            </linearGradient>
+          </defs>
+          <rect width="${w}" height="${h}" fill="url(#e)"/>
+          <circle cx="${50 + (seed*25)%140}" cy="${65 + (seed*15)%80}" r="32" fill="#00D5D2" opacity="0.8"/>
+          <rect x="40" y="155" width="160" height="60" rx="10" fill="#FFFFFF" opacity="0.95"/>
+          <circle cx="65" cy="185" r="14" fill="#FFAA00"/>
+        </svg>`;
+    }
+
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+  }
+
+  // =========================================================================
+  // SEED DEMO DATASET
+  // =========================================================================
+  function loadDemoDataset() {
+    isDemoMode = true;
+    currentFolderName = 'Camera Roll';
+    folderTitleName.textContent = currentFolderName;
+    currentFolderPill.textContent = 'demo_camera_roll/';
+    btnUndo.classList.remove('visible');
+    undoOperations = [];
+
+    const demoTemplates = [
+      // Screenshots (3)
+      { name: 'Screenshot_20261119_Chat.png', cat: 'cat-screenshots', svg: 'screenshot', type: 'photo', date: "'02 11 19" },
+      { name: 'Screen_Shot_Recipe.png', cat: 'cat-screenshots', svg: 'screenshot', type: 'photo', date: "'02 04 12" },
+      { name: 'Capture_Receipt_Uber.png', cat: 'cat-screenshots', svg: 'screenshot', type: 'photo', date: "'02 08 24" },
+      
+      // Night & moody (4)
+      { name: 'IMG_NightCity_01.jpg', cat: 'cat-night', svg: 'night', type: 'photo', date: "'01 10 30" },
+      { name: 'IMG_Stars_Camp.jpg', cat: 'cat-night', svg: 'night', type: 'photo', date: "'01 07 15" },
+      { name: 'Tokyo_Alleyway_Midnight.jpg', cat: 'cat-night', svg: 'night', type: 'photo', date: "'02 03 04" },
+      { name: 'Dark_Moody_Portrait.jpg', cat: 'cat-night', svg: 'night', type: 'photo', date: "'01 12 25" },
+
+      // Golden hour (4)
+      { name: 'Sunset_Coast_01.jpg', cat: 'cat-golden', svg: 'golden', type: 'photo', date: "'00 09 18" },
+      { name: 'Golden_Hour_Wheat.jpg', cat: 'cat-golden', svg: 'golden', type: 'photo', date: "'01 05 22" },
+      { name: 'Dusk_Skyline.jpg', cat: 'cat-golden', svg: 'golden', type: 'photo', date: "'02 06 14" },
+      { name: 'Orange_Glow_Beach.jpg', cat: 'cat-golden', svg: 'golden', type: 'photo', date: "'00 08 09" },
+
+      // Sky & sea (4)
+      { name: 'Ocean_Breeze_Maldives.jpg', cat: 'cat-sky', svg: 'sky', type: 'photo', date: "'01 04 11" },
+      { name: 'Azure_Sky_Hike.jpg', cat: 'cat-sky', svg: 'sky', type: 'photo', date: "'02 02 17" },
+      { name: 'Turquoise_Bay.jpg', cat: 'cat-sky', svg: 'sky', type: 'photo', date: "'00 11 05" },
+      { name: 'Cliff_Horizon_Blue.jpg', cat: 'cat-sky', svg: 'sky', type: 'photo', date: "'01 08 29" },
+
+      // Portrait shots (3)
+      { name: 'Portrait_Studio_Anna.jpg', cat: 'cat-portrait', svg: 'portrait', type: 'photo', date: "'02 01 10" },
+      { name: 'Selfie_Coffee_Shop.jpg', cat: 'cat-portrait', svg: 'portrait', type: 'photo', date: "'02 09 19" },
+      { name: 'Profile_Shot_Headshot.jpg', cat: 'cat-portrait', svg: 'portrait', type: 'photo', date: "'01 11 12" },
+
+      // Everyday shots (6)
+      { name: 'Morning_Matcha_Latte.jpg', cat: 'cat-everyday', svg: 'everyday', type: 'photo', date: "'02 05 08" },
+      { name: 'Monstera_Plant_Desk.jpg', cat: 'cat-everyday', svg: 'everyday', type: 'photo', date: "'01 03 14" },
+      { name: 'Walk_In_The_Park.jpg', cat: 'cat-everyday', svg: 'everyday', type: 'photo', date: "'00 10 20" },
+      { name: 'Sunday_Farmers_Market.jpg', cat: 'cat-everyday', svg: 'everyday', type: 'photo', date: "'02 07 03" },
+      { name: 'Cat_Sunbathing.jpg', cat: 'cat-everyday', svg: 'everyday', type: 'photo', date: "'01 09 17" },
+      { name: 'Bookshelf_Aesthetic.jpg', cat: 'cat-everyday', svg: 'everyday', type: 'photo', date: "'02 10 11" },
+
+      // Quick clips (<10s) (2)
+      { name: 'Sparkler_Slowmo_04s.mp4', cat: 'cat-quickclips', svg: 'video', type: 'video', duration: 4.2, date: "'02 07 04" },
+      { name: 'Birthday_Candle_08s.mov', cat: 'cat-quickclips', svg: 'video', type: 'video', duration: 7.9, date: "'01 11 20" },
+
+      // B-roll (10-60s) (3)
+      { name: 'Rain_On_Window_25s.mp4', cat: 'cat-broll', svg: 'video', type: 'video', duration: 25.0, date: "'02 04 22" },
+      { name: 'Drone_Coastline_42s.mp4', cat: 'cat-broll', svg: 'video', type: 'video', duration: 42.1, date: "'01 08 14" },
+      { name: 'Coffee_Pouring_15s.mov', cat: 'cat-broll', svg: 'video', type: 'video', duration: 15.4, date: "'02 05 19" },
+
+      // Long takes (60s+) (2)
+      { name: 'Concert_Full_Track_180s.mp4', cat: 'cat-longtakes', svg: 'video', type: 'video', duration: 182.5, date: "'01 06 18" },
+      { name: 'Sunset_Timelapse_120s.mp4', cat: 'cat-longtakes', svg: 'video', type: 'video', duration: 120.0, date: "'02 08 30" },
+
+      // Duplicates (3)
+      { name: 'IMG_Sunset_Copy.jpg', cat: 'cat-duplicates', svg: 'golden', type: 'photo', isDuplicate: true, date: "'00 09 18" },
+      { name: 'Screenshot_Chat_Dupe.png', cat: 'cat-duplicates', svg: 'screenshot', type: 'photo', isDuplicate: true, date: "'02 11 19" },
+      { name: 'Matcha_Latte_Burst_2.jpg', cat: 'cat-duplicates', svg: 'everyday', type: 'photo', isDuplicate: true, date: "'02 05 08" },
+
+      // Docs & other (2)
+      { name: 'Travel_Itinerary_Tokyo.pdf', cat: 'cat-docs', svg: 'doc', type: 'doc', date: "'02 03 01" },
+      { name: 'Flight_Tickets.pdf', cat: 'cat-docs', svg: 'doc', type: 'doc', date: "'02 03 02" }
+    ];
+
+    items = demoTemplates.map((item, idx) => ({
+      id: 'item_' + idx,
+      name: item.name,
+      category: item.cat,
+      type: item.type,
+      duration: item.duration || 0,
+      isDuplicate: !!item.isDuplicate,
+      dateStamp: item.date || "'02 04 12",
+      thumbUrl: createDemoSvg(item.svg, idx),
+      fileHandle: null,
+      fileObj: null
+    }));
+
+    renderPile();
+    updateStatsDisplay();
+    resetCategoryCards();
+    showToast('Loaded 36 demo photos and clips ✨');
+  }
+
+  // =========================================================================
+  // SUNFLOWER SPIRAL CLUSTER RENDERER
+  // =========================================================================
+  function renderPile() {
+    sunflowerDisc.innerHTML = '';
+    sunflowerDisc.classList.remove('paused');
+    hasSorted = false;
+    isSorting = false;
+    sortProgressBar.style.width = '0%';
+
+    const n = items.length;
+    const c = 28;
+    const goldenAngle = 137.50776 * (Math.PI / 180);
+
+    items.forEach((item, i) => {
+      const r = c * Math.sqrt(i + 1);
+      const theta = i * goldenAngle;
+      const x = r * Math.cos(theta);
+      const y = r * Math.sin(theta);
+      const tilt = ((i * 39) % 36) - 18;
+
+      const el = document.createElement('div');
+      el.className = 'polaroid';
+      el.id = 'polaroid-' + item.id;
+      el.dataset.itemId = item.id;
+      
+      el.style.transform = `translate3d(${x}px, ${y}px, ${i * 1.6}px) rotateZ(${tilt}deg)`;
+      el.style.zIndex = i + 1;
+
+      let badgeText = '';
+      if (item.type === 'video') badgeText = Math.round(item.duration) + 's';
+      else if (item.isDuplicate) badgeText = 'DUPE';
+
+      el.innerHTML = `
+        <div class="polaroid-img-wrap">
+          <img src="${item.thumbUrl}" alt="${item.name}" loading="eager">
+        </div>
+        <span class="polaroid-date-stamp">${item.dateStamp}</span>
+        ${badgeText ? `<span class="polaroid-badge">${badgeText}</span>` : ''}
+      `;
+
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightboxForItem(item);
+      });
+
+      sunflowerDisc.appendChild(el);
+    });
+  }
+
+  function resetCategoryCards() {
+    Object.keys(CATEGORIES).forEach(catId => {
+      const badge = document.getElementById('badge-' + catId);
+      const tray = document.getElementById('tray-' + catId);
+      if (badge) {
+        badge.textContent = '0';
+        badge.classList.remove('updated');
+      }
+      if (tray) tray.innerHTML = '';
+    });
+  }
+
+  function updateStatsDisplay() {
+    const total = items.length;
+    const photos = items.filter(it => it.type === 'photo' && !it.isDuplicate).length;
+    const videos = items.filter(it => it.type === 'video').length;
+    const dupes = items.filter(it => it.isDuplicate).length;
+
+    statTotal.textContent = total;
+    statPhotos.textContent = photos;
+    statVideos.textContent = videos;
+    statDupes.textContent = dupes;
+  }
+
+  // =========================================================================
+  // INTERACTIVE CATEGORY GALLERY VIEWER
+  // =========================================================================
+  function openCategoryGallery(catId) {
+    const cat = CATEGORIES[catId];
+    if (!cat) return;
+
+    activeGalleryCategory = catId;
+    activeGalleryItems = items.filter(it => it.category === catId);
+
+    galleryModalIcon.textContent = cat.icon;
+    galleryModalTitle.textContent = cat.name;
+    galleryModalCount.textContent = `${activeGalleryItems.length} items`;
+    btnDownloadSingleCat.textContent = `⬇ Download "${cat.name}"`;
+
+    galleryModalGrid.innerHTML = '';
+
+    if (activeGalleryItems.length === 0) {
+      galleryModalGrid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #8899B5;">
+          <div style="font-size: 32px; margin-bottom: 8px;">${cat.icon}</div>
+          <div style="font-weight: 700; font-size: 15px;">No files sorted into this category yet.</div>
+          <div style="font-size: 12px; margin-top: 4px;">Press Space to run the sort animation!</div>
+        </div>
+      `;
+    } else {
+      activeGalleryItems.forEach((it, idx) => {
+        const card = document.createElement('div');
+        card.className = 'gallery-item-card';
+
+        let badgeStr = '';
+        if (it.type === 'video') badgeStr = Math.round(it.duration) + 's';
+        else if (it.isDuplicate) badgeStr = 'DUPLICATE';
+        else badgeStr = it.type.toUpperCase();
+
+        card.innerHTML = `
+          <div class="gallery-thumb-wrap">
+            <img src="${it.thumbUrl}" alt="${it.name}">
+          </div>
+          <div class="gallery-item-name" title="${it.name}">${it.name}</div>
+          <div class="gallery-item-meta">
+            <span>${badgeStr}</span>
+            <span>${it.dateStamp || ''}</span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          openLightboxForIndex(idx);
+        });
+
+        galleryModalGrid.appendChild(card);
+      });
+    }
+
+    galleryModal.classList.add('active');
+  }
+
+  function closeCategoryGallery() {
+    galleryModal.classList.remove('active');
+  }
+
+  // =========================================================================
+  // LIGHTBOX VIEWER
+  // =========================================================================
+  function openLightboxForItem(item) {
+    activeGalleryItems = [item];
+    activeLightboxIndex = 0;
+    renderLightboxItem();
+    lightboxModal.classList.add('active');
+  }
+
+  function openLightboxForIndex(idx) {
+    activeLightboxIndex = idx;
+    renderLightboxItem();
+    lightboxModal.classList.add('active');
+  }
+
+  function renderLightboxItem() {
+    if (!activeGalleryItems || activeGalleryItems.length === 0) return;
+    const it = activeGalleryItems[activeLightboxIndex];
+    if (!it) return;
+
+    lightboxImg.src = it.thumbUrl;
+    lightboxImg.alt = it.name;
+    lightboxFileName.textContent = it.name;
+
+    const cat = CATEGORIES[it.category] || CATEGORIES['cat-docs'];
+    let metaStr = `Category: ${cat.icon} ${cat.name} · Type: ${it.type.toUpperCase()}`;
+    if (it.type === 'video') metaStr += ` · Duration: ${it.duration.toFixed(1)}s`;
+    if (it.isDuplicate) metaStr += ` · [DUPLICATE CONTENT MATCH]`;
+    lightboxMeta.textContent = metaStr;
+
+    btnLightboxPrev.disabled = (activeLightboxIndex <= 0);
+    btnLightboxNext.disabled = (activeLightboxIndex >= activeGalleryItems.length - 1);
+  }
+
+  function closeLightbox() {
+    lightboxModal.classList.remove('active');
+  }
+
+  btnLightboxPrev.addEventListener('click', () => {
+    if (activeLightboxIndex > 0) {
+      activeLightboxIndex--;
+      renderLightboxItem();
+    }
+  });
+
+  btnLightboxNext.addEventListener('click', () => {
+    if (activeLightboxIndex < activeGalleryItems.length - 1) {
+      activeLightboxIndex++;
+      renderLightboxItem();
+    }
+  });
+
+  btnLightboxClose.addEventListener('click', closeLightbox);
+  btnGalleryClose.addEventListener('click', closeCategoryGallery);
+
+  // Hook clicking category cards to open gallery
+  Object.keys(CATEGORIES).forEach(catId => {
+    const cardEl = document.getElementById('card-' + catId);
+    if (cardEl) {
+      cardEl.addEventListener('click', (e) => {
+        // If they clicked the quick download button on the card, do not open gallery
+        if (e.target.closest('.cat-dl-btn')) return;
+        openCategoryGallery(catId);
+      });
+    }
+  });
+
+  // =========================================================================
+  // PURE CLIENT-SIDE ZERO-DEPENDENCY ZIP BUILDER (PKZIP SPEC)
+  // =========================================================================
+  const CRC_TABLE = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = ((c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1));
+    CRC_TABLE[i] = c;
+  }
+  function computeCRC32(bytes) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function buildZipBlob(files) {
+    const textEnc = new TextEncoder();
+    const parts = [];
+    const central = [];
+    let offset = 0;
+
+    for (const file of files) {
+      const nameBytes = textEnc.encode(file.path);
+      const dataBytes = file.data instanceof Uint8Array ? file.data : new Uint8Array(file.data);
+      const crc = computeCRC32(dataBytes);
+      const sz = dataBytes.length;
+
+      // Local Header (30 bytes + name)
+      const local = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(local.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0, true);
+      lv.setUint16(8, 0, true); // stored (no compression)
+      lv.setUint16(10, 0, true);
+      lv.setUint16(12, 0, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, sz, true);
+      lv.setUint32(22, sz, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      local.set(nameBytes, 30);
+
+      parts.push(local);
+      parts.push(dataBytes);
+
+      // Central Directory Header (46 bytes + name)
+      const cd = new Uint8Array(46 + nameBytes.length);
+      const cv = new DataView(cd.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, sz, true);
+      cv.setUint32(24, sz, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      cd.set(nameBytes, 46);
+
+      central.push(cd);
+      offset += local.length + dataBytes.length;
+    }
+
+    const cdOffset = offset;
+    let cdSize = 0;
+    for (const c of central) cdSize += c.length;
+
+    // End of Central Directory Record (22 bytes)
+    const eocd = new Uint8Array(22);
+    const ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, cdOffset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob([...parts, ...central, eocd], { type: 'application/zip' });
+  }
+
+  function triggerDownloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  // Get raw file buffer for an item (works for real files or procedural demo SVGs)
+  async function getItemBuffer(item) {
+    if (item.fileObj) {
+      return await item.fileObj.arrayBuffer();
+    } else {
+      const res = await fetch(item.thumbUrl);
+      return await res.arrayBuffer();
+    }
+  }
+
+  // =========================================================================
+  // DOWNLOAD & EXPORT SECTION DIALOG
+  // =========================================================================
+  function openExportModal(targetCatId = null) {
+    // Populate category checkboxes
+    exportCatCheckboxes.innerHTML = Object.entries(CATEGORIES).map(([catId, cat]) => {
+      const catItems = items.filter(it => it.category === catId);
+      const isChecked = targetCatId ? (targetCatId === catId) : (catItems.length > 0);
+      return `
+        <label class="export-cat-chip">
+          <input type="checkbox" value="${catId}" ${isChecked ? 'checked' : ''}>
+          <span>${cat.icon} ${cat.name}</span>
+          <span class="export-chip-count">${catItems.length}</span>
+        </label>
+      `;
+    }).join('');
+
+    if (targetCatId) {
+      const cat = CATEGORIES[targetCatId];
+      exportTripTitle.value = cat ? cat.name : 'Category Export';
+    } else {
+      exportTripTitle.value = `Trip - ${currentFolderName} Sorted`;
+    }
+
+    exportModal.classList.add('active');
+  }
+
+  function closeExportModal() {
+    exportModal.classList.remove('active');
+  }
+
+  btnSelectAllCats.addEventListener('click', (e) => {
+    e.preventDefault();
+    exportCatCheckboxes.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = true);
+  });
+
+  btnDeselectAllCats.addEventListener('click', (e) => {
+    e.preventDefault();
+    exportCatCheckboxes.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+  });
+
+  // Quick download buttons on category cards
+  document.querySelectorAll('.cat-dl-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const catId = btn.dataset.cat;
+      openExportModal(catId);
+    });
+  });
+
+  // Download button inside Category Gallery modal
+  btnDownloadSingleCat.addEventListener('click', () => {
+    if (activeGalleryCategory) {
+      closeCategoryGallery();
+      openExportModal(activeGalleryCategory);
+    }
+  });
+
+  // Lightbox single-file download
+  btnLightboxDownload.addEventListener('click', async () => {
+    if (!activeGalleryItems || activeGalleryItems.length === 0) return;
+    const it = activeGalleryItems[activeLightboxIndex];
+    if (!it) return;
+
+    showToast(`Downloading ${it.name}...`);
+    try {
+      const buf = await getItemBuffer(it);
+      const blob = new Blob([buf]);
+      triggerDownloadBlob(blob, it.name);
+      showToast(`Downloaded ${it.name} 💾`);
+    } catch (err) {
+      showToast(`Download failed: ${err.message}`);
+    }
+  });
+
+  btnOpenExport.addEventListener('click', () => openExportModal(null));
+  btnExportCancel.addEventListener('click', closeExportModal);
+
+  // Collect files to export based on selected category checkboxes
+  async function collectFilesToExport() {
+    const selectedCats = Array.from(exportCatCheckboxes.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+    if (selectedCats.length === 0) {
+      showToast('Please select at least one folder/category to export!');
+      return null;
+    }
+
+    const tripTitle = exportTripTitle.value.trim() || 'Taswir - Export';
+    const isSingleCategory = (selectedCats.length === 1);
+    const files = [];
+
+    for (const catId of selectedCats) {
+      const cat = CATEGORIES[catId];
+      const catItems = items.filter(it => it.category === catId);
+      const subfolderName = cat ? cat.folder : 'Other';
+
+      for (const it of catItems) {
+        const buf = await getItemBuffer(it);
+        let path = '';
+        if (isSingleCategory) {
+          // If downloading individual category, title is directly the category/folder name
+          path = `${tripTitle}/${it.name}`;
+        } else {
+          // Multi-folder trip structure: TripTitle/CategoryFolder/filename
+          path = `${tripTitle}/${subfolderName}/${it.name}`;
+        }
+        files.push({ path, subfolderName, name: it.name, data: buf });
+      }
+    }
+
+    return { tripTitle, isSingleCategory, files };
+  }
+
+  // 1. Export as .ZIP Archive directly to Downloads
+  btnExportZip.addEventListener('click', async () => {
+    const expData = await collectFilesToExport();
+    if (!expData) return;
+    if (expData.files.length === 0) {
+      showToast('No files to export in selected categories.');
+      return;
+    }
+
+    closeExportModal();
+    showToast(`Packaging ${expData.files.length} files into ${expData.tripTitle}.zip...`, 15000);
+
+    try {
+      const zipBlob = buildZipBlob(expData.files);
+      triggerDownloadBlob(zipBlob, `${expData.tripTitle}.zip`);
+      showToast(`Export complete! Saved ${expData.tripTitle}.zip to Downloads 💾`, 5000);
+    } catch (err) {
+      console.error(err);
+      showToast('ZIP packaging error: ' + err.message, 5000);
+    }
+  });
+
+  // 2. Export Directly to a Local Folder using showDirectoryPicker
+  btnExportToDisk.addEventListener('click', async () => {
+    const expData = await collectFilesToExport();
+    if (!expData) return;
+    if (expData.files.length === 0) {
+      showToast('No files to export in selected categories.');
+      return;
+    }
+
+    closeExportModal();
+
+    if ('showDirectoryPicker' in window) {
+      try {
+        showToast('Choose destination location on your drive...');
+        const destParentHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        showToast(`Writing ${expData.files.length} files to disk...`, 15000);
+
+        const rootHandle = await destParentHandle.getDirectoryHandle(expData.tripTitle, { create: true });
+        const subfolderHandles = new Map();
+
+        for (const file of expData.files) {
+          let targetDir = rootHandle;
+          if (!expData.isSingleCategory) {
+            if (!subfolderHandles.has(file.subfolderName)) {
+              const subDir = await rootHandle.getDirectoryHandle(file.subfolderName, { create: true });
+              subfolderHandles.set(file.subfolderName, subDir);
+            }
+            targetDir = subfolderHandles.get(file.subfolderName);
+          }
+
+          const fileHandle = await targetDir.getFileHandle(file.name, { create: true });
+          const writable = await fileHandle.createWritable();
+          await writable.write(file.data);
+          await writable.close();
+        }
+
+        showToast(`Created folder "${expData.tripTitle}" with all sorted categories! ✨`, 5000);
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          console.error(err);
+          showToast('Folder write error: ' + err.message, 5000);
+        }
+      }
+    } else {
+      // Fallback to ZIP download
+      showToast('Directory picker not supported; downloading as .ZIP archive.');
+      const zipBlob = buildZipBlob(expData.files);
+      triggerDownloadBlob(zipBlob, `${expData.tripTitle}.zip`);
+    }
+  });
+
+  // =========================================================================
+  // REAL CLASSIFICATION ENGINE (FOR LOCAL FILES)
+  // =========================================================================
+  async function computeSha256(file) {
+    const buffer = await file.arrayBuffer();
+    const hashBuf = await crypto.subtle.digest('SHA-256', buffer);
+    const hashArr = Array.from(new Uint8Array(hashBuf));
+    return hashArr.map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function analyzeImagePixels(blob, fileName) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      const objUrl = URL.createObjectURL(blob);
+      img.onload = () => {
+        const w = img.naturalWidth || 100;
+        const h = img.naturalHeight || 100;
+        const aspect = w / h;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 64;
+        canvas.height = 64;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, 64, 64);
+        const data = ctx.getImageData(0, 0, 64, 64).data;
+
+        let totalR = 0, totalG = 0, totalB = 0;
+        let totalLum = 0;
+        let skyBluePixels = 0;
+        let warmGoldenPixels = 0;
+        let portraitSkinPixels = 0;
+        let upperHalfBlue = 0;
+        const pixelCount = 64 * 64;
+
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i+1];
+          const b = data[i+2];
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          totalLum += lum;
+          totalR += r;
+          totalG += g;
+          totalB += b;
+
+          const py = Math.floor((i / 4) / 64);
+          const px = (i / 4) % 64;
+
+          const max = Math.max(r, g, b) / 255;
+          const min = Math.min(r, g, b) / 255;
+          const diff = max - min;
+          let hue = 0;
+          if (diff > 0) {
+            if (max === r / 255) hue = (60 * ((g - b) / 255 / diff) + 360) % 360;
+            else if (max === g / 255) hue = (60 * ((b - r) / 255 / diff) + 120);
+            else hue = (60 * ((r - g) / 255 / diff) + 240);
+          }
+          const sat = max === 0 ? 0 : diff / max;
+          const val = max;
+
+          if (hue >= 20 && hue <= 55 && sat > 0.38 && val > 0.38) {
+            warmGoldenPixels++;
+          }
+
+          if (hue >= 180 && hue <= 245 && sat > 0.25 && val > 0.35) {
+            skyBluePixels++;
+            if (py < 32) upperHalfBlue++;
+          }
+
+          if (px >= 20 && px <= 44 && py >= 16 && py <= 48) {
+            if (hue >= 10 && hue <= 35 && sat >= 0.2 && sat <= 0.65 && val >= 0.35) {
+              portraitSkinPixels++;
+            }
+          }
+        }
+
+        const avgLum = totalLum / pixelCount;
+        const lowerName = fileName.toLowerCase();
+
+        const isScreenshotName = lowerName.includes('screen') || lowerName.includes('capture') || lowerName.includes('shot');
+        const isCommonScreenAspect = (aspect > 0.45 && aspect < 0.6) || (aspect > 1.65 && aspect < 1.85) || (aspect > 2.0 && aspect < 2.3);
+        if (isScreenshotName || (isCommonScreenAspect && (avgLum > 200 || avgLum < 40))) {
+          resolve({ category: 'cat-screenshots', objUrl });
+          return;
+        }
+
+        if (avgLum < 70) {
+          resolve({ category: 'cat-night', objUrl });
+          return;
+        }
+
+        if (warmGoldenPixels / pixelCount > 0.20 || (totalR > totalB * 1.5 && avgLum > 90 && avgLum < 190)) {
+          resolve({ category: 'cat-golden', objUrl });
+          return;
+        }
+
+        if ((skyBluePixels / pixelCount > 0.24) || (upperHalfBlue / (32 * 64) > 0.32)) {
+          resolve({ category: 'cat-sky', objUrl });
+          return;
+        }
+
+        if (aspect < 0.85 && portraitSkinPixels > 75) {
+          resolve({ category: 'cat-portrait', objUrl });
+          return;
+        }
+
+        resolve({ category: 'cat-everyday', objUrl });
+      };
+
+      img.onerror = () => {
+        resolve({ category: 'cat-everyday', objUrl });
+      };
+
+      img.src = objUrl;
+    });
+  }
+
+  async function getVideoDuration(file) {
+    return new Promise((resolve) => {
+      const video = document.createElement('video');
+      video.preload = 'metadata';
+      const url = URL.createObjectURL(file);
+      video.onloadedmetadata = () => {
+        const dur = video.duration || 0;
+        resolve({ duration: dur, objUrl: url });
+      };
+      video.onerror = () => {
+        resolve({ duration: 15, objUrl: createDemoSvg('video', 1) });
+      };
+      video.src = url;
+    });
+  }
+
+  async function classifyRealFiles(fileList, dirHandle = null) {
+    showToast(`Scanning ${fileList.length} files...`, 5000);
+    const hashes = new Map();
+    const parsedItems = [];
+
+    for (let i = 0; i < fileList.length; i++) {
+      const file = fileList[i];
+      const name = file.name;
+      const lower = name.toLowerCase();
+      const ext = lower.split('.').pop();
+      const isImg = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'heic', 'bmp', 'avif'].includes(ext) || file.type.startsWith('image/');
+      const isVid = ['mp4', 'mov', 'webm', 'mkv', 'avi', 'm4v'].includes(ext) || file.type.startsWith('video/');
+
+      let hash = '';
+      try {
+        hash = await computeSha256(file);
+      } catch (e) {
+        hash = `${file.size}_${file.name}`;
+      }
+
+      let isDuplicate = false;
+      let category = 'cat-everyday';
+      let type = 'other';
+      let thumbUrl = '';
+      let duration = 0;
+
+      if (hashes.has(hash)) {
+        isDuplicate = true;
+        category = 'cat-duplicates';
+        type = isImg ? 'photo' : (isVid ? 'video' : 'doc');
+        thumbUrl = hashes.get(hash).thumbUrl || createDemoSvg('everyday', i);
+      } else {
+        if (isImg) {
+          type = 'photo';
+          try {
+            const analysis = await analyzeImagePixels(file, name);
+            category = analysis.category;
+            thumbUrl = analysis.objUrl;
+          } catch (e) {
+            category = 'cat-everyday';
+            thumbUrl = URL.createObjectURL(file);
+          }
+        } else if (isVid) {
+          type = 'video';
+          try {
+            const vidData = await getVideoDuration(file);
+            duration = vidData.duration;
+            thumbUrl = createDemoSvg('video', i);
+            if (duration < 10) category = 'cat-quickclips';
+            else if (duration <= 60) category = 'cat-broll';
+            else category = 'cat-longtakes';
+          } catch (e) {
+            category = 'cat-broll';
+            duration = 15;
+            thumbUrl = createDemoSvg('video', i);
+          }
+        } else {
+          type = 'doc';
+          category = 'cat-docs';
+          thumbUrl = createDemoSvg('doc', i);
+        }
+
+        hashes.set(hash, { thumbUrl });
+      }
+
+      parsedItems.push({
+        id: 'real_' + i,
+        name: name,
+        category: category,
+        type: type,
+        duration: duration,
+        isDuplicate: isDuplicate,
+        dateStamp: "'02 11 19",
+        thumbUrl: thumbUrl,
+        fileHandle: file.handle || null,
+        fileObj: file
+      });
+    }
+
+    items = parsedItems;
+    isDemoMode = false;
+    currentDirHandle = dirHandle;
+    renderPile();
+    updateStatsDisplay();
+    resetCategoryCards();
+    showToast(`Scanned ${items.length} files from ${currentFolderName} 🚀`);
+  }
+
+  async function handleDirectoryPick() {
+    if ('showDirectoryPicker' in window) {
+      try {
+        const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        currentDirHandle = handle;
+        currentFolderName = handle.name || 'Selected Folder';
+        folderTitleName.textContent = currentFolderName;
+        currentFolderPill.textContent = currentFolderName + '/';
+        btnUndo.classList.remove('visible');
+        undoOperations = [];
+
+        const files = [];
+        for await (const entry of handle.values()) {
+          if (entry.kind === 'file') {
+            const file = await entry.getFile();
+            file.handle = entry;
+            files.push(file);
+          }
+        }
+
+        if (files.length === 0) {
+          showToast('No files found directly in this folder.');
+          return;
+        }
+
+        await classifyRealFiles(files, handle);
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          console.error(err);
+          folderPickerInput.click();
+        }
+      }
+    } else {
+      folderPickerInput.click();
+    }
+  }
+
+  folderPickerInput.addEventListener('change', async (e) => {
+    const fileList = Array.from(e.target.files);
+    if (fileList.length > 0) {
+      currentFolderName = fileList[0].webkitRelativePath ? fileList[0].webkitRelativePath.split('/')[0] : 'Chosen Folder';
+      folderTitleName.textContent = currentFolderName;
+      currentFolderPill.textContent = currentFolderName + '/';
+      await classifyRealFiles(fileList, null);
+    }
+  });
+
+  // =========================================================================
+  // FISH-SWARM FLUID ANIMATION ENGINE (FLUID BOID MOVEMENT)
+  // =========================================================================
+  function runCurvedSortAnimation() {
+    if (isSorting || items.length === 0) return;
+    if (hasSorted) {
+      replaySorting();
+      return;
+    }
+
+    isSorting = true;
+    sunflowerDisc.classList.add('paused');
+    btnSort.disabled = true;
+    resizeSwarmCanvas();
+    particles = [];
+
+    const categoryCounts = {};
+    Object.keys(CATEGORIES).forEach(k => categoryCounts[k] = 0);
+
+    const totalItems = items.length;
+    const TOTAL_ANIM_DURATION = 6800;
+    const startTime = performance.now();
+
+    const flights = items.map((item, idx) => {
+      const catConfig = CATEGORIES[item.category] || CATEGORIES['cat-docs'];
+      const isLeft = catConfig.side === 'left';
+      
+      const ratio = idx / (totalItems - 1 || 1);
+      const launchDelay = Math.pow(ratio, 1.35) * (TOTAL_ANIM_DURATION - 1100);
+
+      const polEl = document.getElementById('polaroid-' + item.id);
+      const targetCard = document.getElementById('card-' + item.category);
+
+      return {
+        item,
+        polEl,
+        targetCard,
+        isLeft,
+        launchTime: startTime + launchDelay,
+        flightDuration: 900 + Math.random() * 200,
+        started: false,
+        finished: false,
+        flightEl: null,
+        p0: { x: 0, y: 0 },
+        p1: { x: 0, y: 0 },
+        pCtrl1: { x: 0, y: 0 },
+        pCtrl2: { x: 0, y: 0 },
+        swimFreq: 3 + Math.random() * 2,
+        swimPhase: Math.random() * Math.PI * 2,
+        swimAmp: 16 + Math.random() * 12,
+        lastX: 0,
+        lastY: 0
+      };
+    });
+
+    function frame(now) {
+      const elapsed = now - startTime;
+      const progressPercent = Math.min(100, (elapsed / TOTAL_ANIM_DURATION) * 100);
+      sortProgressBar.style.width = progressPercent + '%';
+
+      sCtx.clearRect(0, 0, swarmCanvas.width, swarmCanvas.height);
+      for (let pIdx = particles.length - 1; pIdx >= 0; pIdx--) {
+        const p = particles[pIdx];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= 0.025;
+        p.size *= 0.96;
+
+        if (p.alpha <= 0 || p.size <= 0.5) {
+          particles.splice(pIdx, 1);
+        } else {
+          sCtx.save();
+          sCtx.beginPath();
+          sCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          sCtx.fillStyle = p.color.replace('ALPHA', p.alpha.toFixed(2));
+          sCtx.shadowColor = 'rgba(0, 213, 210, 0.4)';
+          sCtx.shadowBlur = 6;
+          sCtx.fill();
+          sCtx.restore();
+        }
+      }
+
+      let allDone = true;
+
+      for (let i = 0; i < flights.length; i++) {
+        const f = flights[i];
+
+        if (!f.finished) {
+          allDone = false;
+
+          if (!f.started && now >= f.launchTime) {
+            f.started = true;
+            
+            const pRect = f.polEl.getBoundingClientRect();
+            f.p0 = {
+              x: pRect.left + pRect.width / 2,
+              y: pRect.top + pRect.height / 2
+            };
+            f.lastX = f.p0.x;
+            f.lastY = f.p0.y;
+
+            f.polEl.style.opacity = '0';
+
+            const cRect = f.targetCard.getBoundingClientRect();
+            f.p1 = {
+              x: cRect.left + 35,
+              y: cRect.top + 28
+            };
+
+            const outwardSign = f.isLeft ? -1 : 1;
+            f.pCtrl1 = {
+              x: f.p0.x + outwardSign * (100 + Math.random() * 80),
+              y: f.p0.y - (80 + Math.random() * 60)
+            };
+
+            f.pCtrl2 = {
+              x: f.p1.x - outwardSign * 70,
+              y: f.p1.y - 100
+            };
+
+            const clone = document.createElement('div');
+            clone.className = 'flight-polaroid';
+            clone.style.width = pRect.width + 'px';
+            clone.style.height = pRect.height + 'px';
+            clone.innerHTML = f.polEl.innerHTML;
+            document.body.appendChild(clone);
+            f.flightEl = clone;
+          }
+
+          if (f.started && !f.finished) {
+            const flightElapsed = now - f.launchTime;
+            const rawT = Math.min(1, flightElapsed / f.flightDuration);
+            const t = rawT < 0.5 ? 16 * Math.pow(rawT, 5) : 1 - Math.pow(-2 * rawT + 2, 5) / 2;
+
+            const oneMinusT = 1 - t;
+            const bx = Math.pow(oneMinusT, 3) * f.p0.x +
+                       3 * Math.pow(oneMinusT, 2) * t * f.pCtrl1.x +
+                       3 * oneMinusT * Math.pow(t, 2) * f.pCtrl2.x +
+                       Math.pow(t, 3) * f.p1.x;
+
+            const by = Math.pow(oneMinusT, 3) * f.p0.y +
+                       3 * Math.pow(oneMinusT, 2) * t * f.pCtrl1.y +
+                       3 * oneMinusT * Math.pow(t, 2) * f.pCtrl2.y +
+                       Math.pow(t, 3) * f.p1.y;
+
+            const swimOffset = Math.sin(t * f.swimFreq * Math.PI + f.swimPhase) * f.swimAmp * (1 - t * 0.7);
+            const curX = bx + (f.isLeft ? -swimOffset : swimOffset);
+            const curY = by + Math.cos(t * Math.PI * 3) * 6;
+
+            const vx = curX - f.lastX;
+            const vy = curY - f.lastY;
+            f.lastX = curX;
+            f.lastY = curY;
+
+            let headingAngle = Math.atan2(vy, vx) * (180 / Math.PI);
+            headingAngle = Math.max(-45, Math.min(45, headingAngle * 0.45));
+
+            const scale = 1 - (t * 0.44);
+            const shadowBlur = 12 + 20 * Math.sin(t * Math.PI);
+
+            f.flightEl.style.transform = `translate3d(${curX - 38}px, ${curY - 47}px, 0) scale(${scale}) rotate(${headingAngle}deg)`;
+            f.flightEl.style.boxShadow = `0 ${shadowBlur}px ${shadowBlur * 2}px rgba(15, 30, 60, 0.28)`;
+
+            if (Math.random() < 0.35) {
+              const canvasRect = swarmCanvas.getBoundingClientRect();
+              particles.push({
+                x: curX - canvasRect.left,
+                y: curY - canvasRect.top,
+                vx: (Math.random() - 0.5) * 1.5,
+                vy: (Math.random() - 0.5) * 1.5,
+                size: 3 + Math.random() * 5,
+                alpha: 0.8,
+                color: f.isLeft ? 'rgba(0, 213, 210, ALPHA)' : 'rgba(255, 62, 136, ALPHA)'
+              });
+            }
+
+            if (rawT >= 1) {
+              f.finished = true;
+              if (f.flightEl) {
+                f.flightEl.remove();
+                f.flightEl = null;
+              }
+
+              categoryCounts[f.item.category]++;
+              const badge = document.getElementById('badge-' + f.item.category);
+              if (badge) {
+                badge.textContent = categoryCounts[f.item.category];
+                badge.classList.add('updated');
+              }
+
+              f.targetCard.classList.remove('landing-pulse');
+              void f.targetCard.offsetWidth;
+              f.targetCard.classList.add('landing-pulse');
+
+              const tray = document.getElementById('tray-' + f.item.category);
+              if (tray && tray.children.length < 5) {
+                const mini = document.createElement('img');
+                mini.className = 'cat-mini-thumb';
+                mini.src = f.item.thumbUrl;
+                mini.alt = f.item.name;
+                tray.appendChild(mini);
+              }
+            }
+          }
+        }
+      }
+
+      if (!allDone || particles.length > 0) {
+        requestAnimationFrame(frame);
+      } else {
+        isSorting = false;
+        hasSorted = true;
+        btnSort.disabled = false;
+        sortProgressBar.style.width = '100%';
+
+        if (!isDemoMode && currentDirHandle) {
+          openOrganizeModal();
+        } else {
+          showToast(`Sorted all ${items.length} files like a swarm! Click any card to view items ✦`, 4000);
+        }
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  function replaySorting() {
+    if (isSorting) return;
+    renderPile();
+    resetCategoryCards();
+    setTimeout(() => {
+      runCurvedSortAnimation();
+    }, 200);
+  }
+
+  // =========================================================================
+  // DISK ORGANISATION & CONFIRMATION MODAL
+  // =========================================================================
+  function openOrganizeModal() {
+    const total = items.length;
+    organizeModalTitle.textContent = `Organise ${total} files?`;
+
+    const counts = {};
+    items.forEach(it => {
+      const cat = CATEGORIES[it.category];
+      const folder = cat ? cat.folder : 'Other';
+      counts[folder] = (counts[folder] || 0) + 1;
+    });
+
+    modalBreakdownList.innerHTML = Object.entries(counts).map(([folder, count]) => `
+      <div class="breakdown-row">
+        <span>📁 ${folder}/</span>
+        <span class="breakdown-count">${count} files</span>
+      </div>
+    `).join('');
+
+    organizeModal.classList.add('active');
+  }
+
+  function closeOrganizeModal() {
+    organizeModal.classList.remove('active');
+  }
+
+  async function getSafeFileName(targetDirHandle, originalName) {
+    let name = originalName;
+    let ext = '';
+    let base = originalName;
+
+    const dotIdx = originalName.lastIndexOf('.');
+    if (dotIdx > 0) {
+      base = originalName.slice(0, dotIdx);
+      ext = originalName.slice(dotIdx);
+    }
+
+    let counter = 1;
+    while (true) {
+      try {
+        await targetDirHandle.getFileHandle(name);
+        name = `${base} (${counter})${ext}`;
+        counter++;
+      } catch (e) {
+        return name;
+      }
+    }
+  }
+
+  async function executeDiskOrganize(mode = 'move') {
+    if (!currentDirHandle) return;
+    closeOrganizeModal();
+    showToast(`Organising ${items.length} files (${mode === 'move' ? 'Moving' : 'Copying'})...`, 15000);
+
+    const folderHandles = new Map();
+    const ops = [];
+
+    try {
+      for (const item of items) {
+        const cat = CATEGORIES[item.category] || CATEGORIES['cat-docs'];
+        const subfolderName = cat.folder;
+
+        let targetSubDir = folderHandles.get(subfolderName);
+        if (!targetSubDir) {
+          targetSubDir = await currentDirHandle.getDirectoryHandle(subfolderName, { create: true });
+          folderHandles.set(subfolderName, targetSubDir);
+        }
+
+        const destFileName = await getSafeFileName(targetSubDir, item.name);
+        const destFileHandle = await targetSubDir.getFileHandle(destFileName, { create: true });
+        
+        const writable = await destFileHandle.createWritable();
+        const fileData = await item.fileObj.arrayBuffer();
+        await writable.write(fileData);
+        await writable.close();
+
+        if (mode === 'move') {
+          await currentDirHandle.removeEntry(item.name);
+        }
+
+        ops.push({
+          sourceDir: currentDirHandle,
+          destDir: targetSubDir,
+          destFileName: destFileName,
+          originalName: item.name,
+          mode: mode
+        });
+      }
+
+      undoOperations = ops;
+      btnUndo.classList.add('visible');
+      showToast(`Success! ${items.length} files organised into subfolders. ✨`, 5000);
+    } catch (err) {
+      console.error('Disk organisation error:', err);
+      showToast('Error organising files: ' + err.message, 6000);
+    }
+  }
+
+  async function executeUndo() {
+    if (undoOperations.length === 0) return;
+    showToast('Undoing sort... restoring files to root folder.', 6000);
+
+    try {
+      for (const op of undoOperations) {
+        if (op.mode === 'move') {
+          const subFileHandle = await op.destDir.getFileHandle(op.destFileName);
+          const file = await subFileHandle.getFile();
+          const buf = await file.arrayBuffer();
+
+          const rootFileHandle = await op.sourceDir.getFileHandle(op.originalName, { create: true });
+          const writable = await rootFileHandle.createWritable();
+          await writable.write(buf);
+          await writable.close();
+
+          await op.destDir.removeEntry(op.destFileName);
+        } else if (op.mode === 'copy') {
+          try {
+            await op.destDir.removeEntry(op.destFileName);
+          } catch (e) {}
+        }
+      }
+
+      undoOperations = [];
+      btnUndo.classList.remove('visible');
+      showToast('Undo complete! All files restored to root folder. ↩', 4000);
+    } catch (err) {
+      console.error('Undo error:', err);
+      showToast('Undo error: ' + err.message, 5000);
+    }
+  }
+
+  // =========================================================================
+  // EVENT LISTENERS & SHORTCUTS
+  // =========================================================================
+  btnSort.addEventListener('click', runCurvedSortAnimation);
+  btnReplay.addEventListener('click', replaySorting);
+  btnDemo.addEventListener('click', loadDemoDataset);
+  btnChooseFolder.addEventListener('click', handleDirectoryPick);
+  btnUndo.addEventListener('click', executeUndo);
+
+  btnModalMove.addEventListener('click', () => executeDiskOrganize('move'));
+  btnModalCopy.addEventListener('click', () => executeDiskOrganize('copy'));
+  btnModalCancel.addEventListener('click', closeOrganizeModal);
+
+  // Keyboard navigation
+  window.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+    if (e.code === 'Space') {
+      e.preventDefault();
+      runCurvedSortAnimation();
+    } else if (e.key === 'r' || e.key === 'R') {
+      e.preventDefault();
+      replaySorting();
+    } else if (e.key === 'Escape') {
+      if (lightboxModal.classList.contains('active')) closeLightbox();
+      else if (galleryModal.classList.contains('active')) closeCategoryGallery();
+      else if (exportModal.classList.contains('active')) closeExportModal();
+      else if (organizeModal.classList.contains('active')) closeOrganizeModal();
+    } else if (e.key === 'ArrowLeft' && lightboxModal.classList.contains('active')) {
+      if (activeLightboxIndex > 0) {
+        activeLightboxIndex--;
+        renderLightboxItem();
+      }
+    } else if (e.key === 'ArrowRight' && lightboxModal.classList.contains('active')) {
+      if (activeLightboxIndex < activeGalleryItems.length - 1) {
+        activeLightboxIndex++;
+        renderLightboxItem();
+      }
+    }
+  });
+
+  // Initial load
+  loadDemoDataset();
+
+})();
+</script>
+
+</body>
+</html>
